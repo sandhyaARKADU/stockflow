@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>User Management | StockFlow V2</title>
+
+    <!-- Connect module CSS -->
+    <link
+        rel="stylesheet"
+        href="css/users.css"
+    >
+
+    <!-- Connect module JavaScript -->
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/users.js"
+        defer
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Authentication loading section -->
+
+    <section
+        id="loadingSection"
+        class="loading-section"
+    >
+
+        <h2>Verifying your session...</h2>
+
+    </section>
+
+
+    <!-- Main application -->
+
+    <div id="appContent" hidden>
+
+        <!-- Application header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-logo">SF</span>
+
+                <div>
+
+                    <h2>StockFlow V2</h2>
+
+                    <p>Inventory Management System</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUserName"></span>
+
+                <a
+                    href="../authentication/session.html"
+                    class="button button-secondary"
+                >
+                    Workspace
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="button button-danger"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main content -->
+
+        <main class="container">
+
+            <section class="page-heading">
+
+                <h1>User Management</h1>
+
+                <p>
+                    Manage staff accounts, roles and
+                    account permissions.
+                </p>
+
+            </section>
+
+
+            <!-- Success and error messages -->
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- Create and update user form -->
+
+            <section class="card">
+
+                <h2 id="formTitle">
+                    Create New User
+                </h2>
+
+                <form id="userForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                maxlength="255"
+                                required
+                            >
+
+                        </div>
+
+                        <div
+                            id="passwordGroup"
+                            class="form-group"
+                        >
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                        </div>
+
+                        <div
+                            id="roleGroup"
+                            class="form-group"
+                        >
+
+                            <label for="role">
+                                Select Role
+                            </label>
+
+                            <select
+                                id="role"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Role
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div
+                            id="activeGroup"
+                            class="form-group"
+                        >
+
+                            <label for="isActive">
+                                Account Status
+                            </label>
+
+                            <select id="isActive">
+
+                                <option value="true">
+                                    Active
+                                </option>
+
+                                <option value="false">
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form buttons -->
+
+                    <div class="form-actions">
+
+                        <button
+                            id="submitButton"
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Create User
+                        </button>
+
+                        <button
+                            id="cancelButton"
+                            type="button"
+                            class="button button-secondary"
+                            hidden
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- User listing section -->
+
+            <section class="card">
+
+                <div class="section-heading">
+
+                    <h2>All Users</h2>
+
+                    <span id="totalUsers">
+                        Total: 0
+                    </span>
+
+                </div>
+
+
+                <!-- Search and filter controls -->
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+
+                        <label for="searchInput">
+                            Search Users
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search name or email"
+                            maxlength="100"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="roleFilter">
+                            Filter by Role
+                        </label>
+
+                        <select id="roleFilter">
+
+                            <option value="">
+                                All Roles
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statusFilter">
+                            Account Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="true">
+                                Active
+                            </option>
+
+                            <option value="false">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        id="searchButton"
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- User table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Name</th>
+
+                                <th>Email</th>
+
+                                <th>Role</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="usersTableBody">
+
+                            <!-- Dynamic user records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+
+                <!-- Pagination controls -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">
+                        Page 1
+                    </span>
+
+                    <button
+                        id="nextButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Change role dialog -->
+
+        <dialog id="roleDialog">
+
+            <form id="roleForm">
+
+                <h2>Change User Role</h2>
+
+                <p id="roleUserName"></p>
+
+                <div class="form-group">
+
+                    <label for="newRole">
+                        New Role
+                    </label>
+
+                    <select
+                        id="newRole"
+                        required
+                    ></select>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        id="saveRoleButton"
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        Save Role
+                    </button>
+
+                    <button
+                        id="closeRoleButton"
+                        type="button"
+                        class="button button-secondary"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </div>
+
+</body>
+
+</html>

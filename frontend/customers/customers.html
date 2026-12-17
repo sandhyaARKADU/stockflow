@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customer Management | StockFlow V2</title>
+
+    <!-- Connect Customer CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/customers.css"
+    >
+
+    <!-- Connect Customer JavaScript -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/customers.js"
+        defer
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Session verification -->
+
+    <section
+        id="loadingSection"
+        class="loading-section"
+    >
+
+        <h2>Verifying your session...</h2>
+
+    </section>
+
+
+    <!-- Main application -->
+
+    <div id="appContent" hidden>
+
+        <!-- Application header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-logo">SF</span>
+
+                <div>
+
+                    <h2>StockFlow V2</h2>
+
+                    <p>Inventory Management System</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUserName"></span>
+
+                <a
+                    href="../authentication/session.html"
+                    class="button button-secondary"
+                >
+                    Workspace
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="button button-danger"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main content -->
+
+        <main class="container">
+
+            <section class="page-heading">
+
+                <h1>Customer Management</h1>
+
+                <p>
+                    Manage customer information and billing details.
+                </p>
+
+            </section>
+
+
+            <!-- Success and error messages -->
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- Create and update customer form -->
+
+            <section class="card">
+
+                <h2 id="formTitle">
+
+                    Create New Customer
+
+                </h2>
+
+                <form
+                    id="customerForm"
+                    method="post"
+                >
+
+                    <div class="form-grid">
+
+                        <!-- Customer name -->
+
+                        <div class="form-group">
+
+                            <label for="customerName">
+                                Customer Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                minlength="2"
+                                maxlength="150"
+                                placeholder="Enter customer name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Customer type -->
+
+                        <div class="form-group">
+
+                            <label for="customerType">
+                                Customer Type *
+                            </label>
+
+                            <select
+                                id="customerType"
+                                required
+                            >
+
+                                <option value="INDIVIDUAL">
+                                    Individual
+                                </option>
+
+                                <option value="BUSINESS">
+                                    Business
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Contact person -->
+
+                        <div class="form-group">
+
+                            <label for="contactPerson">
+                                Contact Person
+                            </label>
+
+                            <input
+                                type="text"
+                                id="contactPerson"
+                                maxlength="100"
+                                placeholder="Enter contact person"
+                            >
+
+                        </div>
+
+
+                        <!-- Email address -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                maxlength="255"
+                                placeholder="Enter email address"
+                            >
+
+                        </div>
+
+
+                        <!-- Phone number -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                maxlength="20"
+                                placeholder="Enter phone number"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- GSTIN -->
+
+                        <div class="form-group">
+
+                            <label for="gstin">
+                                GSTIN
+                            </label>
+
+                            <input
+                                type="text"
+                                id="gstin"
+                                minlength="15"
+                                maxlength="15"
+                                placeholder="Enter GSTIN"
+                            >
+
+                        </div>
+
+
+                        <!-- City -->
+
+                        <div class="form-group">
+
+                            <label for="city">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                maxlength="100"
+                                placeholder="Enter city"
+                            >
+
+                        </div>
+
+
+                        <!-- State -->
+
+                        <div class="form-group">
+
+                            <label for="state">
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                maxlength="100"
+                                placeholder="Enter state"
+                            >
+
+                        </div>
+
+
+                        <!-- Postal code -->
+
+                        <div class="form-group">
+
+                            <label for="postalCode">
+                                Postal Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="postalCode"
+                                inputmode="numeric"
+                                maxlength="6"
+                                pattern="[1-9][0-9]{5}"
+                                placeholder="Enter postal code"
+                            >
+
+                        </div>
+
+
+                        <!-- Billing address -->
+
+                        <div class="form-group full-width">
+
+                            <label for="billingAddress">
+                                Billing Address
+                            </label>
+
+                            <textarea
+                                id="billingAddress"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Enter billing address"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form action buttons -->
+
+                    <div class="form-actions">
+
+                        <button
+                            id="submitButton"
+                            class="button button-primary"
+                            type="submit"
+                        >
+                            Create Customer
+                        </button>
+
+                        <button
+                            id="cancelButton"
+                            class="button button-secondary"
+                            type="button"
+                            hidden
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Customer listing -->
+
+            <section class="card">
+
+                <div class="section-heading">
+
+                    <h2>All Customers</h2>
+
+                    <span id="totalCustomers">
+                        Total: 0
+                    </span>
+
+                </div>
+
+
+                <!-- Search and filters -->
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+
+                        <label for="searchInput">
+                            Search Customers
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="150"
+                            placeholder="Search name, email or phone"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="typeFilter">
+                            Customer Type
+                        </label>
+
+                        <select id="typeFilter">
+
+                            <option value="">
+                                All Types
+                            </option>
+
+                            <option value="INDIVIDUAL">
+                                Individual
+                            </option>
+
+                            <option value="BUSINESS">
+                                Business
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statusFilter">
+                            Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="true">
+                                Active
+                            </option>
+
+                            <option value="false">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        id="searchButton"
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        id="resetButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- Customer table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Customer Name</th>
+                                <th>Type</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="customersTableBody">
+
+                            <!-- Dynamic customer records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">
+
+                        Page 1
+
+                    </span>
+
+                    <button
+                        id="nextButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Customer details dialog -->
+
+            <dialog id="customerDialog">
+
+                <h2>Customer Details</h2>
+
+                <div id="customerDetails"></div>
+
+                <button
+                    id="closeDialogButton"
+                    class="button button-secondary"
+                    type="button"
+                >
+                    Close
+                </button>
+
+            </dialog>
+
+        </main>
+
+    </div>
+
+    <noscript>
+
+        JavaScript is required to use StockFlow.
+
+    </noscript>
+
+</body>
+
+</html>

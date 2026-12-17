@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Inventory Management | StockFlow V2</title>
+
+    <!-- Connect Inventory CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/inventory.css"
+    >
+
+    <!-- Connect Inventory JavaScript -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/inventory.js"
+        defer
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Session verification -->
+
+    <section
+        id="loadingSection"
+        class="loading-section"
+    >
+
+        <h2>Verifying your session...</h2>
+
+    </section>
+
+
+    <!-- Main application -->
+
+    <div id="appContent" hidden>
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-logo">SF</span>
+
+                <div>
+
+                    <h2>StockFlow V2</h2>
+
+                    <p>Inventory Management System</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUserName"></span>
+
+                <a
+                    href="../authentication/session.html"
+                    class="button button-secondary"
+                >
+                    Workspace
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="button button-danger"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main content -->
+
+        <main class="container">
+
+            <section class="page-heading">
+
+                <h1>Inventory Management</h1>
+
+                <p>
+                    Monitor warehouse stock, reserved
+                    quantities and product availability.
+                </p>
+
+            </section>
+
+
+            <!-- Success and error messages -->
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- Inventory summary cards -->
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <p>Inventory Records</p>
+
+                    <h2 id="totalRecords">—</h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <p>Tracked Products</p>
+
+                    <h2 id="totalProducts">—</h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <p>Tracked Warehouses</p>
+
+                    <h2 id="totalWarehouses">—</h2>
+
+                </div>
+
+                <div class="summary-card success-card">
+
+                    <p>In Stock</p>
+
+                    <h2 id="inStockRecords">—</h2>
+
+                </div>
+
+                <div class="summary-card warning-card">
+
+                    <p>Low Stock</p>
+
+                    <h2 id="lowStockRecords">—</h2>
+
+                </div>
+
+                <div class="summary-card danger-card">
+
+                    <p>Out of Stock</p>
+
+                    <h2 id="outOfStockRecords">—</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- Stock availability checker -->
+
+            <section class="card">
+
+                <h2>Check Product Availability</h2>
+
+                <form id="availabilityForm">
+
+                    <div class="availability-grid">
+
+                        <div class="form-group">
+
+                            <label for="productSelect">
+                                Select Product
+                            </label>
+
+                            <select
+                                id="productSelect"
+                                required
+                            >
+
+                                <option value="">
+                                    Loading products...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="warehouseSelect">
+                                Select Warehouse
+                            </label>
+
+                            <select
+                                id="warehouseSelect"
+                                required
+                            >
+
+                                <option value="">
+                                    Loading warehouses...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button
+                            id="checkButton"
+                            class="button button-primary"
+                            type="submit"
+                            disabled
+                        >
+                            Check Availability
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- Availability results -->
+
+                <div id="availabilityResult" hidden>
+
+                    <div class="quantity-grid">
+
+                        <div class="quantity-card">
+
+                            <p>Physical Quantity</p>
+
+                            <h2 id="physicalQuantity">0</h2>
+
+                        </div>
+
+                        <div class="quantity-card">
+
+                            <p>Reserved Quantity</p>
+
+                            <h2 id="reservedQuantity">0</h2>
+
+                        </div>
+
+                        <div class="quantity-card">
+
+                            <p>Available Quantity</p>
+
+                            <h2 id="availableQuantity">0</h2>
+
+                        </div>
+
+                    </div>
+
+                    <p id="availabilityStatus"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Inventory listing -->
+
+            <section class="card">
+
+                <div class="section-heading">
+
+                    <h2>Warehouse Inventory</h2>
+
+                    <button
+                        id="refreshButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <!-- Search and filters -->
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+
+                        <label for="searchInput">
+                            Search Product
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="150"
+                            placeholder="Product name or SKU"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="productFilter">
+                            Product
+                        </label>
+
+                        <select id="productFilter">
+
+                            <option value="">
+                                All Products
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="warehouseFilter">
+                            Warehouse
+                        </label>
+
+                        <select id="warehouseFilter">
+
+                            <option value="">
+                                All Warehouses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statusFilter">
+                            Stock Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="IN_STOCK">
+                                In Stock
+                            </option>
+
+                            <option value="LOW_STOCK">
+                                Low Stock
+                            </option>
+
+                            <option value="OUT_OF_STOCK">
+                                Out of Stock
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button
+                        id="searchButton"
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        id="resetButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Reset Filters
+                    </button>
+
+                    <button
+                        id="lowStockButton"
+                        class="button button-warning"
+                        type="button"
+                    >
+                        Reorder Required
+                    </button>
+
+                </div>
+
+
+                <!-- Inventory table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>SKU</th>
+
+                                <th>Product</th>
+
+                                <th>Warehouse</th>
+
+                                <th>Unit</th>
+
+                                <th>Physical</th>
+
+                                <th>Reserved</th>
+
+                                <th>Available</th>
+
+                                <th>Reorder Level</th>
+
+                                <th>Status</th>
+
+                                <th>Updated At</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="inventoryTableBody">
+
+                            <!-- Dynamic inventory records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button
+                        id="nextButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Stock management information -->
+
+            <section class="information-card">
+
+                <h3>Stock Management Information</h3>
+
+                <p>
+
+                    Inventory quantities are updated
+                    through authorized purchase receipts,
+                    sales orders, stock dispatches,
+                    transfers and returns.
+
+                </p>
+
+                <p>
+
+                    Direct inventory quantity editing
+                    is not permitted.
+
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <noscript>
+
+        JavaScript is required to use StockFlow.
+
+    </noscript>
+
+</body>
+
+</html>

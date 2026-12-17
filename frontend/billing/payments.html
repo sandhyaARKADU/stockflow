@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payments | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/billing.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/payments.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <h2>StockFlow V2</h2>
+
+            <nav>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <a href="billing.html">Billing</a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1>Payment Management</h1>
+
+            <div id="message" role="status" hidden></div>
+
+            <!-- Record Payment Form -->
+
+            <section class="card"
+                     id="paymentSection"
+                     hidden>
+
+                <h2>Record Customer Payment</h2>
+
+                <form id="paymentForm">
+
+                    <label for="invoice">
+                        Select Invoice
+                    </label>
+
+                    <select id="invoice" required>
+
+                        <option value="">
+                            Select Invoice
+                        </option>
+
+                    </select>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-card">
+
+                            <p>Invoice Total</p>
+
+                            <h3 id="invoiceTotal">—</h3>
+
+                        </div>
+
+                        <div class="summary-card">
+
+                            <p>Already Paid</p>
+
+                            <h3 id="alreadyPaid">—</h3>
+
+                        </div>
+
+                        <div class="summary-card">
+
+                            <p>Outstanding</p>
+
+                            <h3 id="outstanding">—</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div>
+
+                            <label for="amount">
+                                Payment Amount
+                            </label>
+
+                            <input type="number"
+                                   id="amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+
+                        </div>
+
+                        <div>
+
+                            <label for="paymentMethod">
+                                Payment Method
+                            </label>
+
+                            <select id="paymentMethod" required>
+
+                                <option value="CASH">Cash</option>
+
+                                <option value="CARD">Card</option>
+
+                                <option value="UPI">UPI</option>
+
+                                <option value="BANK_TRANSFER">
+                                    Bank Transfer
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="paymentDate">
+                                Payment Date
+                            </label>
+
+                            <input type="date"
+                                   id="paymentDate"
+                                   required>
+
+                        </div>
+
+                        <div>
+
+                            <label for="reference">
+                                Transaction Reference
+                            </label>
+
+                            <input type="text"
+                                   id="reference"
+                                   maxlength="100">
+
+                        </div>
+
+                    </div>
+
+                    <label for="notes">Notes</label>
+
+                    <textarea id="notes"
+                              maxlength="500"></textarea>
+
+                    <button type="submit"
+                            id="submitButton"
+                            disabled>
+
+                        Record Payment
+
+                    </button>
+
+                    <button type="button"
+                            id="retryButton"
+                            class="secondary"
+                            hidden>
+
+                        Retry Same Payment
+
+                    </button>
+
+                    <button type="button"
+                            id="discardPendingButton"
+                            class="danger"
+                            hidden>
+
+                        Discard Pending
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Payment History -->
+
+            <section class="card">
+
+                <h2>Payment History</h2>
+
+                <button id="refreshButton">Refresh</button>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Payment Number</th>
+                                <th>Invoice</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Date</th>
+                                <th>Reference</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="paymentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+                <div class="actions">
+
+                    <button id="previousButton">
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

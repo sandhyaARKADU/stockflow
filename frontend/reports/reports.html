@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/reports.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/reports.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">
+        Verifying session...
+    </p>
+
+    <div id="appContent" hidden>
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+
+                <h2>StockFlow V2</h2>
+
+                <p>Reports Management</p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUser"></span>
+
+                <a href="../dashboard/dashboard.html">
+                    Dashboard
+                </a>
+
+                <button id="logoutButton"
+                        class="danger-button">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+
+        <main class="container">
+
+            <h1>Business Reports</h1>
+
+            <p class="muted">
+                Generate and export business reports.
+            </p>
+
+            <div id="message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <!-- Report Selection -->
+
+            <section id="reportButtons"
+                     class="report-grid">
+            </section>
+
+            <!-- Report Filters -->
+
+            <section class="panel no-print">
+
+                <h2>Report Filters</h2>
+
+                <form id="filterForm">
+
+                    <div class="filter-grid">
+
+                        <div class="form-group">
+
+                            <label for="startDate">
+                                Start Date
+                            </label>
+
+                            <input type="date"
+                                   id="startDate">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="endDate">
+                                End Date
+                            </label>
+
+                            <input type="date"
+                                   id="endDate">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="warehouseId">
+                                Warehouse
+                            </label>
+
+                            <select id="warehouseId">
+
+                                <option value="">
+                                    All Warehouses
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="button-group">
+
+                        <button type="submit"
+                                id="generateButton">
+
+                            Generate Report
+
+                        </button>
+
+                        <button type="button"
+                                id="resetButton"
+                                class="secondary-button">
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Summary Cards -->
+
+            <section id="summaryCards"
+                     class="summary-grid">
+            </section>
+
+            <!-- Report Table -->
+
+            <section class="panel">
+
+                <div class="report-header">
+
+                    <div>
+
+                        <h2 id="reportTitle">
+                            Report
+                        </h2>
+
+                        <p id="generatedAt"
+                           class="muted">
+                        </p>
+
+                        <p id="appliedFilters"
+                           class="muted">
+                        </p>
+
+                    </div>
+
+                    <div class="button-group no-print">
+
+                        <button id="exportButton"
+                                class="success-button"
+                                disabled>
+
+                            Download CSV
+
+                        </button>
+
+                        <button id="printButton"
+                                class="secondary-button"
+                                disabled>
+
+                            Print Current Page
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead id="reportTableHead">
+                        </thead>
+
+                        <tbody id="reportTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"
+                   class="muted">
+                </p>
+
+                <!-- Pagination -->
+
+                <div class="pagination no-print">
+
+                    <button id="previousButton"
+                            class="secondary-button"
+                            disabled>
+
+                        Previous
+
+                    </button>
+
+                    <span id="pageInfo">
+                        Page 1
+                    </span>
+
+                    <button id="nextButton"
+                            class="secondary-button"
+                            disabled>
+
+                        Next
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

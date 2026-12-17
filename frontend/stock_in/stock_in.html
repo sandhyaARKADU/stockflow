@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stock In | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/stock_in.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/stock_in.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <div>
+
+                <h2>StockFlow V2</h2>
+
+                <p>Stock In Management</p>
+
+            </div>
+
+            <nav>
+
+                <a href="../purchase_orders/purchase_orders.html">
+                    Purchase Orders
+                </a>
+
+                <a href="../inventory/inventory.html">
+                    Inventory
+                </a>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1>Receive Purchase Stock</h1>
+
+            <div id="message"
+                 role="status"
+                 aria-live="polite"
+                 hidden></div>
+
+            <!-- Stock receiving form -->
+
+            <section class="card">
+
+                <form id="receiptForm">
+
+                    <label for="purchaseOrder">
+                        Select Purchase Order
+                    </label>
+
+                    <select id="purchaseOrder" required>
+
+                        <option value="">
+                            Select Approved Purchase Order
+                        </option>
+
+                    </select>
+
+                    <p id="orderInformation"></p>
+
+                    <h3>Pending Purchase Items</h3>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Product</th>
+
+                                    <th>Ordered</th>
+
+                                    <th>Already Received</th>
+
+                                    <th>Pending</th>
+
+                                    <th>Receive Now</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="pendingItems"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <label for="deliveryReference">
+                        Supplier Delivery Reference
+                    </label>
+
+                    <input type="text"
+                           id="deliveryReference"
+                           maxlength="100">
+
+                    <label for="notes">Notes</label>
+
+                    <textarea id="notes"
+                              maxlength="500"></textarea>
+
+                    <button type="submit"
+                            id="receiveButton"
+                            disabled>
+
+                        Receive Stock
+
+                    </button>
+
+                    <button type="button"
+                            id="retryButton"
+                            class="secondary"
+                            hidden>
+
+                        Retry Same Receipt
+
+                    </button>
+
+                    <button type="button"
+                            id="discardPendingButton"
+                            class="danger"
+                            hidden>
+
+                        Discard Pending
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Receipt history -->
+
+            <section class="card">
+
+                <h2>Stock Receipt History</h2>
+
+                <button id="refreshButton">
+                    Refresh
+                </button>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Receipt Number</th>
+
+                                <th>Purchase Order</th>
+
+                                <th>Warehouse</th>
+
+                                <th>Products</th>
+
+                                <th>Received At</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="receiptTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+                <div class="actions">
+
+                    <button id="previousButton">
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

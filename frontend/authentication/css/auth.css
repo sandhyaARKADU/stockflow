@@ -1,0 +1,629 @@
+/* ==========================================
+   1. GLOBAL CSS VARIABLES
+========================================== */
+
+:root {
+
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+
+    --background-color: #eef2f7;
+    --white-color: #ffffff;
+
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+
+    --border-color: #cbd5e1;
+
+    --success-color: #15803d;
+    --error-color: #dc2626;
+
+}
+
+
+/* ==========================================
+   2. RESET DEFAULT BROWSER STYLES
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   3. BODY STYLING
+========================================== */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: var(--background-color);
+
+    color: var(--text-primary);
+
+    min-height: 100vh;
+
+    line-height: 1.5;
+
+}
+
+
+/* ==========================================
+   4. MAIN AUTHENTICATION CONTAINER
+========================================== */
+
+.auth-container {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 32px 20px;
+
+}
+
+
+/* ==========================================
+   5. AUTHENTICATION CARD
+========================================== */
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    background-color: var(--white-color);
+
+    padding: 36px;
+
+    border-radius: 16px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+
+}
+
+
+/* ==========================================
+   6. APPLICATION HEADER
+========================================== */
+
+.auth-header {
+
+    text-align: center;
+
+    margin-bottom: 26px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+}
+
+
+/* ==========================================
+   7. APPLICATION LOGO
+========================================== */
+
+.brand-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background-color: var(--primary-color);
+
+    color: var(--white-color);
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    border-radius: 14px;
+
+    margin: 0 auto 16px;
+
+}
+
+
+/* ==========================================
+   8. APPLICATION TITLE
+========================================== */
+
+.auth-header h1 {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+
+}
+
+
+.auth-header p {
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==========================================
+   9. FORM HEADER
+========================================== */
+
+.form-header {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+
+}
+
+
+.form-header h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.form-header p {
+
+    font-size: 14px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==========================================
+   10. FORM GROUP
+========================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* ==========================================
+   11. FORM LABELS
+========================================== */
+
+.form-group label {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+}
+
+
+/* ==========================================
+   12. INPUT FIELD STYLING
+========================================== */
+
+.form-group input {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    color: var(--text-primary);
+
+    background-color: var(--white-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+
+}
+
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+.password-field {
+
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+
+}
+
+.password-field input {
+
+    flex: 1 1 auto;
+    min-width: 0;
+
+}
+
+.toggle-password {
+
+    padding: 0 12px;
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+
+}
+
+.toggle-password:hover {
+
+    background-color: #e2e8f0;
+
+}
+
+.auth-actions-footer {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+}
+
+.footer-link-button {
+
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--error-color);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+.footer-link-button:hover {
+
+    text-decoration: underline;
+
+}
+
+/* ==========================================
+   13. INPUT PLACEHOLDER
+========================================== */
+
+.form-group input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+/* ==========================================
+   14. INPUT FOCUS EFFECT
+========================================== */
+
+.form-group input:focus {
+
+    outline: none;
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+
+}
+
+
+/* ==========================================
+   15. PASSWORD VALIDATION HINT
+========================================== */
+
+.field-hint {
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==========================================
+   16. ACCOUNT APPROVAL INFORMATION
+========================================== */
+
+.info-box {
+
+    background-color: #eff6ff;
+
+    color: #1e40af;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 8px;
+
+    padding: 12px;
+
+    font-size: 13px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* ==========================================
+   17. LOGIN AND REGISTER BUTTONS
+========================================== */
+
+.auth-button {
+
+    width: 100%;
+
+    padding: 13px 16px;
+
+    background-color: var(--primary-color);
+
+    color: var(--white-color);
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+
+}
+
+
+/* ==========================================
+   18. BUTTON HOVER EFFECT
+========================================== */
+
+.auth-button:hover:not(:disabled) {
+
+    background-color: var(--primary-hover);
+
+}
+
+
+.auth-button:focus-visible {
+
+    outline: 3px solid #93c5fd;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   19. DISABLED BUTTON STATE
+========================================== */
+
+.auth-button:disabled {
+
+    background-color: #94a3b8;
+
+    cursor: not-allowed;
+
+    opacity: 0.8;
+
+}
+
+
+/* ==========================================
+   20. RESPONSE MESSAGE CONTAINER
+========================================== */
+
+.message {
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    margin-bottom: 16px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.message:empty {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   21. SUCCESS MESSAGE
+========================================== */
+
+.message.success {
+
+    display: block;
+
+    background-color: #f0fdf4;
+
+    color: var(--success-color);
+
+    border: 1px solid #bbf7d0;
+
+}
+
+
+/* ==========================================
+   22. ERROR MESSAGE
+========================================== */
+
+.message.error {
+
+    display: block;
+
+    background-color: #fef2f2;
+
+    color: var(--error-color);
+
+    border: 1px solid #fecaca;
+
+}
+
+
+/* ==========================================
+   23. INFORMATION MESSAGE
+========================================== */
+
+.message.info {
+
+    display: block;
+
+    background-color: #eff6ff;
+
+    color: #1e40af;
+
+    border: 1px solid #bfdbfe;
+
+}
+
+
+/* ==========================================
+   24. AUTHENTICATION FOOTER
+========================================== */
+
+.auth-footer {
+
+    text-align: center;
+
+    margin-top: 24px;
+
+    font-size: 14px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==========================================
+   25. LOGIN AND REGISTER LINKS
+========================================== */
+
+.auth-footer a {
+
+    color: var(--primary-color);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+}
+
+
+.auth-footer a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ==========================================
+   26. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media screen and (max-width: 480px) {
+
+    .auth-container {
+
+        padding: 16px;
+
+    }
+
+    .auth-card {
+
+        padding: 24px;
+
+        border-radius: 12px;
+
+    }
+
+    .auth-header h1 {
+
+        font-size: 24px;
+
+    }
+
+    .form-header h2 {
+
+        font-size: 21px;
+
+    }
+
+    .form-group input {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   27. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        transition: none;
+
+    }
+
+}

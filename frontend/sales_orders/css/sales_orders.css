@@ -1,0 +1,440 @@
+/* ======================================
+   1. GLOBAL VARIABLES
+====================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --background: #eef2f7;
+    --white: #ffffff;
+    --text: #0f172a;
+    --border: #cbd5e1;
+    --secondary: #64748b;
+    --success: #15803d;
+    --danger: #dc2626;
+
+}
+
+
+/* ======================================
+   2. GLOBAL RESET
+====================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+body {
+
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+
+}
+
+
+/* ======================================
+   3. HEADER
+====================================== */
+
+.header {
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+}
+
+.header h2,
+.header p {
+
+    margin: 0;
+
+}
+
+.header p {
+
+    color: var(--secondary);
+
+}
+
+nav {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+}
+
+nav a {
+
+    color: var(--primary);
+    text-decoration: none;
+
+}
+
+
+/* ======================================
+   4. CONTAINER AND CARDS
+====================================== */
+
+.container {
+
+    max-width: 1500px;
+    margin: 25px auto;
+    padding: 0 20px;
+
+}
+
+.card {
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 24px 0;
+
+}
+
+
+/* ======================================
+   5. FORM DESIGN
+====================================== */
+
+.form-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+label {
+
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    background: var(--white);
+
+}
+
+textarea {
+
+    min-height: 80px;
+    resize: vertical;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline: 2px solid var(--primary);
+
+}
+
+
+/* ======================================
+   6. BUTTONS
+====================================== */
+
+button,
+.button {
+
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+
+}
+
+button:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+.secondary {
+
+    background: #e2e8f0;
+    color: var(--text);
+
+}
+
+.danger {
+
+    background: var(--danger);
+
+}
+
+.success {
+
+    background: var(--success);
+
+}
+
+.actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+
+}
+
+.actions select {
+
+    width: auto;
+
+}
+
+
+/* ======================================
+   7. TABLE DESIGN
+====================================== */
+
+.table-container {
+
+    overflow-x: auto;
+    margin: 16px 0;
+
+}
+
+table {
+
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+th,
+td {
+
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+
+}
+
+th {
+
+    background: #f8fafc;
+
+}
+
+td select {
+
+    min-width: 180px;
+
+}
+
+td input {
+
+    min-width: 100px;
+
+}
+
+td button,
+td .button {
+
+    margin: 3px;
+
+}
+
+
+/* ======================================
+   8. TOTAL AND MESSAGES
+====================================== */
+
+.total {
+
+    text-align: right;
+    padding: 20px 0;
+    font-size: 22px;
+
+}
+
+#message {
+
+    padding: 14px;
+    border-radius: 7px;
+
+}
+
+#message.success {
+
+    background: #dcfce7;
+    color: var(--success);
+
+}
+
+#message.error {
+
+    background: #fee2e2;
+    color: var(--danger);
+
+}
+
+#tableStatus,
+#currentUser {
+
+    color: var(--secondary);
+
+}
+
+#loadingSection {
+
+    text-align: center;
+    margin-top: 70px;
+
+}
+
+
+/* ======================================
+   9. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 650px) {
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .container {
+
+        padding: 0 12px;
+
+    }
+
+    .card {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+/* ======================================
+   10. SALES ORDER DESIGN
+====================================== */
+
+/* Keep wide order tables inside a horizontally scrollable region. */
+main.container,
+#appContent,
+.card,
+.table-container {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.table-container {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-container > table {
+    width: max-content;
+    min-width: 100%;
+}
+
+.available-stock {
+
+    color: #15803d;
+    font-weight: bold;
+
+}
+
+.insufficient-stock {
+
+    color: #dc2626;
+    font-weight: bold;
+
+}
+
+.product-select {
+
+    min-width: 200px;
+
+}
+
+.quantity-input {
+
+    max-width: 130px;
+
+}
+
+.unit-price,
+.line-total {
+
+    white-space: nowrap;
+
+}
+
+#orderForm textarea {
+
+    margin-bottom: 15px;
+
+}
+
+#detailsHeading {
+
+    color: #475569;
+    font-weight: bold;
+
+}
+
+@media (max-width: 600px) {
+
+    main.container {
+        padding-inline: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+}

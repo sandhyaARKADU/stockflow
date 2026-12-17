@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Warehouse Management | StockFlow V2</title>
+
+    <!-- Connect Warehouse CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/warehouses.css"
+    >
+
+    <!-- Connect Warehouse JavaScript -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/warehouses.js"
+        defer
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Session verification -->
+
+    <section
+        id="loadingSection"
+        class="loading-section"
+    >
+
+        <h2>Verifying your session...</h2>
+
+    </section>
+
+
+    <!-- Main application -->
+
+    <div id="appContent" hidden>
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-logo">SF</span>
+
+                <div>
+
+                    <h2>StockFlow V2</h2>
+
+                    <p>Inventory Management System</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUserName"></span>
+
+                <a
+                    href="../authentication/session.html"
+                    class="button button-secondary"
+                >
+                    Workspace
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="button button-danger"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main content -->
+
+        <main class="container">
+
+            <section class="page-heading">
+
+                <h1>Warehouse Management</h1>
+
+                <p>
+                    Manage warehouse locations and contact information.
+                </p>
+
+            </section>
+
+
+            <!-- Success and error messages -->
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- Warehouse form -->
+
+            <section
+                id="formSection"
+                class="card"
+                hidden
+            >
+
+                <h2 id="formTitle">
+
+                    Create New Warehouse
+
+                </h2>
+
+                <form
+                    id="warehouseForm"
+                    method="post"
+                >
+
+                    <div class="form-grid">
+
+                        <!-- Warehouse code -->
+
+                        <div class="form-group">
+
+                            <label for="warehouseCode">
+                                Warehouse Code *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="warehouseCode"
+                                minlength="2"
+                                maxlength="30"
+                                placeholder="Enter warehouse code"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Warehouse name -->
+
+                        <div class="form-group">
+
+                            <label for="warehouseName">
+                                Warehouse Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="warehouseName"
+                                minlength="2"
+                                maxlength="150"
+                                placeholder="Enter warehouse name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Manager name -->
+
+                        <div class="form-group">
+
+                            <label for="managerName">
+                                Manager Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="managerName"
+                                maxlength="100"
+                                placeholder="Enter manager name"
+                            >
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                maxlength="255"
+                                placeholder="Enter email address"
+                            >
+
+                        </div>
+
+
+                        <!-- Phone -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                maxlength="20"
+                                placeholder="Enter phone number"
+                            >
+
+                        </div>
+
+
+                        <!-- City -->
+
+                        <div class="form-group">
+
+                            <label for="city">
+                                City *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                minlength="2"
+                                maxlength="100"
+                                placeholder="Enter city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- State -->
+
+                        <div class="form-group">
+
+                            <label for="state">
+                                State *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                minlength="2"
+                                maxlength="100"
+                                placeholder="Enter state"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Postal code -->
+
+                        <div class="form-group">
+
+                            <label for="postalCode">
+                                Postal Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="postalCode"
+                                inputmode="numeric"
+                                maxlength="6"
+                                pattern="[1-9][0-9]{5}"
+                                placeholder="Enter postal code"
+                            >
+
+                        </div>
+
+
+                        <!-- Address -->
+
+                        <div class="form-group full-width">
+
+                            <label for="address">
+                                Warehouse Address *
+                            </label>
+
+                            <textarea
+                                id="address"
+                                minlength="5"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Enter complete address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form buttons -->
+
+                    <div class="form-actions">
+
+                        <button
+                            id="submitButton"
+                            class="button button-primary"
+                            type="submit"
+                        >
+                            Create Warehouse
+                        </button>
+
+                        <button
+                            id="cancelButton"
+                            class="button button-secondary"
+                            type="button"
+                            hidden
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Warehouse listing -->
+
+            <section class="card">
+
+                <div class="section-heading">
+
+                    <h2>All Warehouses</h2>
+
+                    <span id="totalWarehouses">
+                        Total: 0
+                    </span>
+
+                </div>
+
+
+                <!-- Search and filters -->
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+
+                        <label for="searchInput">
+                            Search Warehouses
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="150"
+                            placeholder="Search code, name or city"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statusFilter">
+                            Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="true">
+                                Active
+                            </option>
+
+                            <option value="false">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        id="searchButton"
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        id="resetButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- Warehouse table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Code</th>
+                                <th>Warehouse Name</th>
+                                <th>Manager</th>
+                                <th>City</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="warehousesTableBody">
+
+                            <!-- Dynamic database records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">
+
+                        Page 1
+
+                    </span>
+
+                    <button
+                        id="nextButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Warehouse details dialog -->
+
+            <dialog id="warehouseDialog">
+
+                <h2>Warehouse Details</h2>
+
+                <div id="warehouseDetails"></div>
+
+                <button
+                    id="closeDialogButton"
+                    class="button button-secondary"
+                    type="button"
+                >
+                    Close
+                </button>
+
+            </dialog>
+
+        </main>
+
+    </div>
+
+    <noscript>
+
+        JavaScript is required to use StockFlow.
+
+    </noscript>
+
+</body>
+
+</html>

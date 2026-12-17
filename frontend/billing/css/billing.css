@@ -1,0 +1,334 @@
+/* ======================================
+   1. GLOBAL STYLES
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #0f172a;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+
+/* ======================================
+   2. HEADER
+====================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: white;
+    padding: 20px 5%;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header h2 {
+    color: #2563eb;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+
+/* ======================================
+   3. MAIN CONTAINER
+====================================== */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* ======================================
+   4. FORM ELEMENTS
+====================================== */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    margin-bottom: 16px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #93c5fd;
+}
+
+.form-grid,
+.summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+
+/* ======================================
+   5. BUTTONS
+====================================== */
+
+button,
+.button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover,
+.button:hover {
+    filter: brightness(0.93);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* ======================================
+   6. SUMMARY CARDS
+====================================== */
+
+.summary-card {
+    background: #f8fafc;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.summary-card p {
+    color: #64748b;
+}
+
+.summary-card h3 {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.paid-amount {
+    color: #15803d;
+}
+
+.outstanding-amount {
+    color: #b45309;
+}
+
+
+/* ======================================
+   7. TABLE STYLES
+====================================== */
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    white-space: nowrap;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================
+   8. PAYMENT STATUS
+====================================== */
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.PAID {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.UNPAID {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.PARTIALLY_PAID {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+
+/* ======================================
+   9. MESSAGE STYLES
+====================================== */
+
+#message {
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#loadingSection {
+    padding: 30px;
+    text-align: center;
+}
+
+
+/* ======================================
+   10. PRINT INVOICE
+====================================== */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .header,
+    .no-print,
+    #message {
+        display: none !important;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .card {
+        border: none;
+        padding: 0;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+}
+
+
+/* ======================================
+   11. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

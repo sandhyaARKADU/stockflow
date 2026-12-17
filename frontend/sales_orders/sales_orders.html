@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Orders | StockFlow V2</title>
+
+    <link rel="stylesheet"
+          href="css/sales_orders.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/sales_orders.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <div>
+                <h2>StockFlow V2</h2>
+                <p>Sales Management</p>
+            </div>
+
+            <nav>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <a href="../inventory/inventory.html">
+                    Inventory
+                </a>
+
+                <a id="stockOutLink"
+                   href="../stock_out/stock_out.html"
+                   hidden>
+
+                    Stock Out
+
+                </a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1>Sales Orders</h1>
+
+            <div id="message" role="status" hidden></div>
+
+            <section class="card">
+
+                <div class="actions">
+
+                    <a href="new_order.html"
+                       class="button">
+
+                        + New Order
+
+                    </a>
+
+                    <select id="statusFilter">
+
+                        <option value="">All Statuses</option>
+                        <option value="DRAFT">Draft</option>
+                        <option value="CONFIRMED">Confirmed</option>
+
+                        <option value="PARTIALLY_DISPATCHED">
+                            Partially Dispatched
+                        </option>
+
+                        <option value="DISPATCHED">Dispatched</option>
+                        <option value="CANCELLED">Cancelled</option>
+
+                    </select>
+
+                    <button id="refreshButton">Refresh</button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Customer</th>
+                                <th>Warehouse</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="ordersTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+                <div class="actions">
+
+                    <button id="previousButton">Previous</button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">Next</button>
+
+                </div>
+
+            </section>
+
+            <section class="card"
+                     id="detailsSection"
+                     hidden>
+
+                <h2>Sales Order Details</h2>
+
+                <p id="detailsHeading"></p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Product</th>
+                                <th>Ordered</th>
+                                <th>Dispatched</th>
+                                <th>Pending</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="detailsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <button id="closeDetailsButton"
+                        class="secondary">
+
+                    Close
+
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

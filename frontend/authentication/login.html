@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <!-- =====================================
+         1. PAGE CONFIGURATION
+    ====================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | StockFlow V2</title>
+
+
+    <!-- =====================================
+         2. CONNECT CSS FILE
+    ====================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/auth.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         3. MAIN AUTHENTICATION CONTAINER
+    ====================================== -->
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+
+            <!-- =====================================
+                 4. APPLICATION HEADER
+            ====================================== -->
+
+            <header class="auth-header">
+
+                <div class="brand-logo">
+                    SF
+                </div>
+
+                <h1>StockFlow V2</h1>
+
+                <p>
+                    Inventory and Stock Management System
+                </p>
+
+            </header>
+
+
+            <!-- =====================================
+                 5. LOGIN PAGE TITLE
+            ====================================== -->
+
+            <div class="form-header">
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Login to your StockFlow account
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 6. LOGIN FORM
+            ====================================== -->
+
+            <form id="loginForm" method="post">
+
+
+                <!-- 6.1 Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        maxlength="255"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 6.2 Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        maxlength="128"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =====================================
+                     7. RESPONSE MESSAGE CONTAINER
+                ====================================== -->
+
+                <div
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- =====================================
+                     8. LOGIN BUTTON
+                ====================================== -->
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="auth-button"
+                    disabled
+                >
+
+                    Login
+
+                </button>
+
+                <noscript>
+                    JavaScript is required for login.
+                </noscript>
+
+            </form>
+
+
+            <!-- =====================================
+                 9. REGISTRATION PAGE NAVIGATION
+            ====================================== -->
+
+            <footer class="auth-footer">
+
+                <p>
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Register
+                    </a>
+
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         10. CONNECT JAVASCRIPT FILE
+    ====================================== -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/login.js"
+        defer
+    ></script>
+
+</body>
+
+</html>

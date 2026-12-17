@@ -1,0 +1,480 @@
+/* ======================================
+   1. GLOBAL STYLES
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #0f172a;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+
+/* ======================================
+   2. APPLICATION LAYOUT
+====================================== */
+
+#appContent {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* ======================================
+   3. SIDEBAR
+====================================== */
+
+.sidebar {
+    background: #0f172a;
+    color: white;
+    padding: 25px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.brand {
+    color: #93c5fd;
+    margin-bottom: 8px;
+}
+
+.brand-description {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    color: #cbd5e1;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.logout-button {
+    width: 100%;
+    margin-top: 25px;
+    background: #dc2626;
+}
+
+
+/* ======================================
+   4. MAIN CONTENT
+====================================== */
+
+.main-content {
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.role-label {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.last-updated {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* ======================================
+   5. BUTTONS
+====================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    filter: brightness(0.93);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ======================================
+   6. SUMMARY CARDS
+====================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 4px solid #2563eb;
+    min-width: 0;
+}
+
+.summary-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.summary-card.success {
+    border-left-color: #16a34a;
+}
+
+.summary-card.warning {
+    border-left-color: #f59e0b;
+}
+
+.summary-card.danger {
+    border-left-color: #dc2626;
+}
+
+
+/* ======================================
+   7. PANELS
+====================================== */
+
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ======================================
+   8. INVENTORY OVERVIEW
+====================================== */
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.inventory-grid p {
+    color: #64748b;
+}
+
+.stock-progress {
+    display: flex;
+    height: 18px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.reserved-bar {
+    width: 0;
+    background: #f59e0b;
+}
+
+.available-bar {
+    width: 0;
+    background: #16a34a;
+}
+
+
+/* ======================================
+   9. MONTHLY TREND CHART
+====================================== */
+
+.trend-chart {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.chart-column {
+    min-width: 0;
+    text-align: center;
+}
+
+.chart-bars {
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.chart-bar {
+    width: 30%;
+    max-width: 35px;
+    border-radius: 4px 4px 0 0;
+}
+
+.sales-bar {
+    background: #2563eb;
+}
+
+.purchase-bar {
+    background: #94a3b8;
+}
+
+.month-label {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.chart-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 3px;
+}
+
+.legend-sales::before {
+    background: #2563eb;
+}
+
+.legend-purchases::before {
+    background: #94a3b8;
+}
+
+.legend-reserved::before {
+    background: #f59e0b;
+}
+
+.legend-available::before {
+    background: #16a34a;
+}
+
+
+/* ======================================
+   10. TABLE STYLES
+====================================== */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    font-size: 14px;
+}
+
+.low-stock {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.out-of-stock {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.positive {
+    color: #15803d;
+}
+
+.negative {
+    color: #dc2626;
+}
+
+
+/* ======================================
+   11. MESSAGE STYLES
+====================================== */
+
+#message {
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+#message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#message.success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+#loadingSection {
+    padding: 40px;
+    text-align: center;
+}
+
+
+/* ======================================
+   12. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 900px) {
+
+    #appContent {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .logout-button {
+        width: auto;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trend-chart {
+        gap: 5px;
+    }
+
+    .chart-bars {
+        height: 140px;
+    }
+
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <!-- =====================================
+         1. PAGE CONFIGURATION
+    ====================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register | StockFlow V2</title>
+
+
+    <!-- =====================================
+         2. CONNECT CSS FILE
+    ====================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/auth.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         3. MAIN AUTHENTICATION CONTAINER
+    ====================================== -->
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+
+            <!-- =====================================
+                 4. APPLICATION HEADER
+            ====================================== -->
+
+            <header class="auth-header">
+
+                <div class="brand-logo">
+                    SF
+                </div>
+
+                <h1>StockFlow V2</h1>
+
+                <p>
+                    Inventory and Stock Management System
+                </p>
+
+            </header>
+
+
+            <!-- =====================================
+                 5. REGISTRATION TITLE
+            ====================================== -->
+
+            <div class="form-header">
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Register to access StockFlow V2
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 6. REGISTRATION FORM
+            ====================================== -->
+
+            <form id="registerForm">
+
+
+                <!-- 6.1 Full Name -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        minlength="2"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 6.2 Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        maxlength="255"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 6.3 Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <small class="field-hint">
+
+                        Password must contain at least
+                        8 characters.
+
+                    </small>
+
+                </div>
+
+
+                <!-- 6.4 Confirm Password -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =====================================
+                     7. ACCOUNT APPROVAL INFORMATION
+                ====================================== -->
+
+                <div class="info-box">
+
+                    Your account requires administrator
+                    approval before you can log in.
+
+                </div>
+
+
+                <!-- =====================================
+                     8. RESPONSE MESSAGE CONTAINER
+                ====================================== -->
+
+                <div
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- =====================================
+                     9. REGISTRATION BUTTON
+                ====================================== -->
+
+                <button
+                    type="submit"
+                    id="registerButton"
+                    class="auth-button"
+                    disabled
+                >
+
+                    Register
+
+                </button>
+
+                <noscript>
+                    JavaScript is required for registration.
+                </noscript>
+
+            </form>
+
+
+            <!-- =====================================
+                 10. LOGIN PAGE NAVIGATION
+            ====================================== -->
+
+            <footer class="auth-footer">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         11. CONNECT JAVASCRIPT FILE
+    ====================================== -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/register.js"
+        defer
+    ></script>
+
+</body>
+
+</html>

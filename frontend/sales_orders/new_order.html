@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>New Sales Order | StockFlow V2</title>
+
+    <link rel="stylesheet"
+          href="css/sales_orders.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/new_order.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <div>
+                <h2>StockFlow V2</h2>
+                <p>Sales Management</p>
+            </div>
+
+            <nav>
+
+                <a href="sales_orders.html">
+                    Sales Orders
+                </a>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1 id="pageTitle">New Sales Order</h1>
+
+            <div id="message" role="status" hidden></div>
+
+            <section class="card">
+
+                <form id="orderForm">
+
+                    <div class="form-grid">
+
+                        <div>
+
+                            <label for="customer">Customer</label>
+
+                            <select id="customer" required>
+                                <option value="">Select Customer</option>
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="warehouse">Warehouse</label>
+
+                            <select id="warehouse" required>
+                                <option value="">Select Warehouse</option>
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="orderDate">Order Date</label>
+
+                            <input type="date"
+                                   id="orderDate"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <h3>Order Items</h3>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Available</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="orderItems"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button type="button"
+                            id="addItemButton"
+                            class="secondary">
+
+                        + Add Product
+
+                    </button>
+
+                    <div class="total">
+
+                        Estimated Total:
+
+                        <strong id="totalAmount">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+                    <label for="notes">Notes</label>
+
+                    <textarea id="notes"
+                              maxlength="500"></textarea>
+
+                    <div class="actions">
+
+                        <button type="submit"
+                                id="submitButton"
+                                disabled>
+
+                            Save Draft Order
+
+                        </button>
+
+                        <a href="sales_orders.html"
+                           class="button secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

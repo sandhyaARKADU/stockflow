@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Invoice Details | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/billing.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/invoice_details.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection" role="status">Loading invoice...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <h2>StockFlow V2</h2>
+
+            <nav>
+
+                <a href="billing.html">All Invoices</a>
+
+                <a href="payments.html">Payments</a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <div id="message" role="status" hidden></div>
+
+            <section class="card">
+
+                <h1>SALES INVOICE</h1>
+
+                <p>Invoice Number:
+                    <strong id="invoiceNumber"></strong>
+                </p>
+
+                <p>Sales Order:
+                    <strong id="orderNumber"></strong>
+                </p>
+
+                <p>Sales Order ID:
+                    <strong id="salesOrderId"></strong>
+                </p>
+
+                <p>Customer:
+                    <strong id="customerName"></strong>
+                </p>
+
+                <p>Customer ID:
+                    <strong id="customerId"></strong>
+                </p>
+
+                <p>Invoice Date:
+                    <strong id="invoiceDate"></strong>
+                </p>
+
+                <p>Payment Status:
+                    <strong id="paymentStatus"></strong>
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="invoiceItems"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+
+                        <p>Invoice Total</p>
+
+                        <h3 id="totalAmount"></h3>
+
+                    </div>
+
+                    <div class="summary-card">
+
+                        <p>Paid Amount</p>
+
+                        <h3 id="paidAmount"
+                            class="paid-amount"></h3>
+
+                    </div>
+
+                    <div class="summary-card">
+
+                        <p>Outstanding Balance</p>
+
+                        <h3 id="outstandingBalance"
+                            class="outstanding-amount"></h3>
+
+                    </div>
+
+                </div>
+
+                <div class="actions no-print">
+
+                    <button id="printButton">
+                        Print Invoice
+                    </button>
+
+                    <a id="paymentLink"
+                       class="button"
+                       hidden>
+
+                        Record Payment
+
+                    </a>
+
+                    <a href="billing.html"
+                       class="button secondary">
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <section
+        id="errorSection"
+        class="container"
+        role="alert"
+        hidden
+    >
+
+        <div class="card">
+
+            <h1>Unable to load invoice</h1>
+
+            <p id="errorMessage"></p>
+
+            <div class="actions">
+
+                <a href="billing.html" class="button secondary">
+                    Back to invoices
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

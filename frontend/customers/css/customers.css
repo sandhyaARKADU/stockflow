@@ -1,0 +1,559 @@
+/* ======================================
+   1. GLOBAL VARIABLES
+====================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --background: #eef2f7;
+    --white: #ffffff;
+    --text: #0f172a;
+    --secondary: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --danger: #dc2626;
+
+}
+
+
+/* ======================================
+   2. GLOBAL RESET
+====================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+
+}
+
+input,
+textarea,
+select,
+button {
+
+    font: inherit;
+
+}
+
+
+/* ======================================
+   3. HEADER DESIGN
+====================================== */
+
+.header {
+
+    background: var(--white);
+    padding: 18px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+}
+
+.brand {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+}
+
+.brand-logo {
+
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+
+}
+
+.brand h2 {
+
+    font-size: 21px;
+
+}
+
+.brand p {
+
+    color: var(--secondary);
+    font-size: 13px;
+
+}
+
+.header-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+
+/* ======================================
+   4. MAIN CONTAINER
+====================================== */
+
+.container {
+
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 24px;
+
+}
+
+.page-heading {
+
+    margin-bottom: 24px;
+
+}
+
+.page-heading h1 {
+
+    font-size: 30px;
+
+}
+
+.page-heading p {
+
+    color: var(--secondary);
+
+}
+
+
+/* ======================================
+   5. CARD DESIGN
+====================================== */
+
+.card {
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+
+}
+
+.card h2 {
+
+    font-size: 20px;
+    margin-bottom: 20px;
+
+}
+
+.section-heading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+}
+
+
+/* ======================================
+   6. FORM DESIGN
+====================================== */
+
+.form-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+.form-group {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+.form-group label {
+
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+
+}
+
+.form-group textarea {
+
+    resize: vertical;
+
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+
+}
+
+.full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+.form-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+
+}
+
+
+/* ======================================
+   7. BUTTON DESIGN
+====================================== */
+
+.button {
+
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.button-primary {
+
+    background: var(--primary);
+    color: var(--white);
+
+}
+
+.button-primary:hover {
+
+    background: var(--primary-hover);
+
+}
+
+.button-secondary {
+
+    background: #e2e8f0;
+    color: var(--text);
+
+}
+
+.button-danger {
+
+    background: var(--danger);
+    color: var(--white);
+
+}
+
+.button-success {
+
+    background: var(--success);
+    color: var(--white);
+
+}
+
+.button:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+
+/* ======================================
+   8. MESSAGE DESIGN
+====================================== */
+
+.message {
+
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+
+}
+
+.message.success {
+
+    background: #dcfce7;
+    color: var(--success);
+
+}
+
+.message.error {
+
+    background: #fee2e2;
+    color: var(--danger);
+
+}
+
+
+/* ======================================
+   9. SEARCH AND FILTER DESIGN
+====================================== */
+
+.filter-grid {
+
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 24px;
+
+}
+
+
+/* ======================================
+   10. TABLE DESIGN
+====================================== */
+
+.table-container {
+
+    overflow-x: auto;
+
+}
+
+table {
+
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+th,
+td {
+
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+
+}
+
+th {
+
+    background: #f8fafc;
+    color: #334155;
+
+}
+
+tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+.table-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 170px;
+
+}
+
+.table-actions .button {
+
+    padding: 7px 10px;
+    font-size: 12px;
+
+}
+
+
+/* ======================================
+   11. CUSTOMER STATUS
+====================================== */
+
+.status {
+
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+
+}
+
+.status.active {
+
+    background: #dcfce7;
+    color: var(--success);
+
+}
+
+.status.inactive {
+
+    background: #fee2e2;
+    color: var(--danger);
+
+}
+
+
+/* ======================================
+   12. PAGINATION DESIGN
+====================================== */
+
+.pagination {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+
+}
+
+#tableStatus {
+
+    padding: 18px;
+    text-align: center;
+    color: var(--secondary);
+
+}
+
+
+/* ======================================
+   13. CUSTOMER DETAILS DIALOG
+====================================== */
+
+dialog {
+
+    width: min(600px, 90%);
+    max-height: 85vh;
+    margin: auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    overflow-y: auto;
+
+}
+
+dialog::backdrop {
+
+    background: rgba(15, 23, 42, 0.6);
+
+}
+
+#customerDetails {
+
+    margin: 20px 0;
+
+}
+
+.detail-row {
+
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+
+}
+
+.detail-label {
+
+    font-weight: bold;
+    color: var(--secondary);
+
+}
+
+
+/* ======================================
+   14. LOADING SECTION
+====================================== */
+
+.loading-section {
+
+    text-align: center;
+    padding: 80px 20px;
+
+}
+
+
+/* ======================================
+   15. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 900px) {
+
+    .filter-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .form-grid,
+    .filter-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .container {
+
+        padding: 0 12px;
+
+    }
+
+    .card {
+
+        padding: 16px;
+
+    }
+
+    .page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+}

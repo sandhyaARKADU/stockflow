@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Billing | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/billing.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/billing.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <div>
+                <h2>StockFlow V2</h2>
+                <p>Billing Management</p>
+            </div>
+
+            <nav>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <a href="../sales_orders/sales_orders.html">
+                    Sales Orders
+                </a>
+
+                <a href="payments.html">
+                    Payments
+                </a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1>Billing & Invoices</h1>
+
+            <div id="message" role="status" hidden></div>
+
+            <!-- Generate Invoice Section -->
+
+            <section class="card"
+                     id="generateSection"
+                     hidden>
+
+                <h2>Generate New Invoice</h2>
+
+                <form id="invoiceForm">
+
+                    <label for="salesOrder">
+                        Select Dispatched Sales Order
+                    </label>
+
+                    <select id="salesOrder" required>
+
+                        <option value="">
+                            Select Sales Order
+                        </option>
+
+                    </select>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-card">
+
+                            <p>Customer</p>
+
+                            <h3 id="customerName">—</h3>
+
+                        </div>
+
+                        <div class="summary-card">
+
+                            <p>Invoice Amount</p>
+
+                            <h3 id="invoiceAmount">—</h3>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            id="generateButton"
+                            disabled>
+
+                        Generate Invoice
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Invoice History Section -->
+
+            <section class="card">
+
+                <h2>All Invoices</h2>
+
+                <button id="refreshButton">
+                    Refresh
+                </button>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Invoice Number</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Paid</th>
+                                <th>Outstanding</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="invoiceTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+                <div class="actions">
+
+                    <button id="previousButton">
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

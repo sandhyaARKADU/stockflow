@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Category Management | StockFlow V2</title>
+
+    <!-- Connect Category CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/categories.css"
+    >
+
+    <!-- Connect Category JavaScript -->
+
+    <script
+        src="../config.js"
+        defer
+    ></script>
+
+    <script
+        src="js/categories.js"
+        defer
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- Session verification -->
+
+    <section
+        id="loadingSection"
+        class="loading-section"
+    >
+
+        <h2>Verifying your session...</h2>
+
+    </section>
+
+
+    <!-- Main application -->
+
+    <div id="appContent" hidden>
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-logo">SF</span>
+
+                <div>
+
+                    <h2>StockFlow V2</h2>
+
+                    <p>Inventory Management System</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span id="currentUserName"></span>
+
+                <a
+                    href="../authentication/session.html"
+                    class="button button-secondary"
+                >
+                    Workspace
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="button button-danger"
+                    type="button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main content -->
+
+        <main class="container">
+
+            <section class="page-heading">
+
+                <h1>Category Management</h1>
+
+                <p>
+                    Organize inventory using product categories.
+                </p>
+
+            </section>
+
+
+            <!-- Success and error messages -->
+
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- Create and update category -->
+
+            <section
+                id="formSection"
+                class="card"
+                hidden
+            >
+
+                <h2 id="formTitle">
+
+                    Create New Category
+
+                </h2>
+
+                <form id="categoryForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="name">
+
+                                Category Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter category name"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="description">
+
+                                Description
+
+                            </label>
+
+                            <textarea
+                                id="description"
+                                placeholder="Enter category description"
+                                maxlength="255"
+                                rows="3"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            id="submitButton"
+                            class="button button-primary"
+                            type="submit"
+                        >
+                            Create Category
+                        </button>
+
+                        <button
+                            id="cancelButton"
+                            class="button button-secondary"
+                            type="button"
+                            hidden
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Category listing -->
+
+            <section class="card">
+
+                <div class="section-heading">
+
+                    <h2>All Categories</h2>
+
+                    <span id="totalCategories">
+
+                        Total: 0
+
+                    </span>
+
+                </div>
+
+
+                <!-- Search and filters -->
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+
+                        <label for="searchInput">
+
+                            Search Categories
+
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search name or description"
+                            maxlength="100"
+                        >
+
+                    </div>
+
+                    <div
+                        id="statusFilterGroup"
+                        class="form-group"
+                    >
+
+                        <label for="statusFilter">
+
+                            Category Status
+
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="">
+
+                                All Statuses
+
+                            </option>
+
+                            <option value="true">
+
+                                Active
+
+                            </option>
+
+                            <option value="false">
+
+                                Inactive
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        id="searchButton"
+                        class="button button-primary"
+                        type="button"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        id="resetButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- Categories table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Category Name</th>
+
+                                <th>Description</th>
+
+                                <th>Status</th>
+
+                                <th>Created At</th>
+
+                                <th id="actionsHeading">
+
+                                    Actions
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="categoriesTableBody">
+
+                            <!-- Dynamic category records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination">
+
+                    <button
+                        id="previousButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">
+
+                        Page 1
+
+                    </span>
+
+                    <button
+                        id="nextButton"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <noscript>
+
+        JavaScript is required to use StockFlow.
+
+    </noscript>
+
+</body>
+
+</html>

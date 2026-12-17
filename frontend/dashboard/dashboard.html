@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/dashboard.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Authentication Loading -->
+
+    <p id="loadingSection">
+        Verifying session...
+    </p>
+
+    <div id="appContent" hidden>
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2 class="brand">StockFlow V2</h2>
+
+            <p class="brand-description">
+                Inventory Management
+            </p>
+
+            <nav id="navigation"></nav>
+
+            <button id="logoutButton"
+                    class="logout-button">
+
+                Logout
+
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Dashboard Header -->
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p id="welcomeMessage"></p>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <span id="userRole"
+                          class="role-label">
+                    </span>
+
+                    <button id="refreshButton">
+                        Refresh Dashboard
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Error and Success Message -->
+
+            <div id="message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <p id="lastUpdated"
+               class="last-updated">
+            </p>
+
+            <!-- Summary Cards -->
+
+            <section>
+
+                <h2>Business Overview</h2>
+
+                <div id="summaryCards"
+                     class="summary-grid">
+                </div>
+
+            </section>
+
+            <!-- Inventory Summary -->
+
+            <section class="panel">
+
+                <h2>Inventory Overview</h2>
+
+                <div class="inventory-grid">
+
+                    <div>
+
+                        <p>Physical Stock</p>
+
+                        <h2 id="physicalStock">—</h2>
+
+                    </div>
+
+                    <div>
+
+                        <p>Reserved Stock</p>
+
+                        <h2 id="reservedStock">—</h2>
+
+                    </div>
+
+                    <div>
+
+                        <p>Available Stock</p>
+
+                        <h2 id="availableStock">—</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="stock-progress">
+
+                    <div id="reservedBar"
+                         class="reserved-bar">
+                    </div>
+
+                    <div id="availableBar"
+                         class="available-bar">
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <span class="legend-reserved">
+                        Reserved
+                    </span>
+
+                    <span class="legend-available">
+                        Available
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- Sales and Purchase Trends -->
+
+            <section class="panel"
+                     id="trendSection"
+                     hidden>
+
+                <h2>Monthly Business Trends</h2>
+
+                <p class="muted">
+                    Last six months by order date
+                </p>
+
+                <div id="trendChart"
+                     class="trend-chart">
+                </div>
+
+                <div id="trendLegend"
+                     class="chart-legend">
+                </div>
+
+            </section>
+
+            <!-- Low Stock Alerts -->
+
+            <section class="panel">
+
+                <div class="section-header">
+
+                    <h2>Low Stock Alerts</h2>
+
+                    <a href="../inventory/inventory.html">
+                        View Inventory
+                    </a>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>SKU</th>
+
+                                <th>Product</th>
+
+                                <th>Warehouse</th>
+
+                                <th>Available</th>
+
+                                <th>Reorder Level</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="lowStockTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="lowStockMessage"
+                   class="muted">
+                </p>
+
+            </section>
+
+            <!-- Recent Stock Transactions -->
+
+            <section class="panel">
+
+                <h2>Recent Stock Transactions</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Product</th>
+
+                                <th>Warehouse</th>
+
+                                <th>Movement Type</th>
+
+                                <th>Physical Change</th>
+
+                                <th>Reserved Change</th>
+
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="transactionTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="transactionMessage"
+                   class="muted">
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

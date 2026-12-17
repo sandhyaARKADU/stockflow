@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Out | StockFlow V2</title>
+
+    <link rel="stylesheet" href="css/stock_out.css">
+
+    <script src="../config.js" defer></script>
+
+    <script src="js/stock_out.js" defer></script>
+
+</head>
+
+<body>
+
+    <p id="loadingSection">Verifying session...</p>
+
+    <div id="appContent" hidden>
+
+        <header class="header">
+
+            <div>
+                <h2>StockFlow V2</h2>
+                <p>Stock Out Management</p>
+            </div>
+
+            <nav>
+
+                <a href="../authentication/session.html">
+                    Workspace
+                </a>
+
+                <a href="../inventory/inventory.html">
+                    Inventory
+                </a>
+
+                <button id="logoutButton" class="danger">
+                    Logout
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="container">
+
+            <h1>Dispatch Sales Stock</h1>
+
+            <div id="message" role="status" hidden></div>
+
+            <section class="card">
+
+                <form id="dispatchForm">
+
+                    <label for="salesOrder">
+                        Select Sales Order
+                    </label>
+
+                    <select id="salesOrder" required>
+
+                        <option value="">
+                            Select Confirmed Sales Order
+                        </option>
+
+                    </select>
+
+                    <p id="orderInformation"></p>
+
+                    <h3>Pending Dispatch Items</h3>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Ordered</th>
+                                    <th>Dispatched</th>
+                                    <th>Pending</th>
+                                    <th>Dispatch Now</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="pendingItems"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <label for="deliveryReference">
+                        Delivery Reference
+                    </label>
+
+                    <input type="text"
+                           id="deliveryReference"
+                           maxlength="100">
+
+                    <label for="notes">Notes</label>
+
+                    <textarea id="notes"
+                              maxlength="500"></textarea>
+
+                    <div class="actions">
+
+                        <button type="submit"
+                                id="dispatchButton"
+                                disabled>
+
+                            Dispatch Stock
+
+                        </button>
+
+                        <button type="button"
+                                id="retryButton"
+                                class="secondary"
+                                hidden>
+
+                            Retry Same Dispatch
+
+                        </button>
+
+                        <button type="button"
+                                id="discardPendingButton"
+                                class="danger"
+                                hidden>
+
+                            Discard Pending
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="card">
+
+                <h2>Stock Dispatch History</h2>
+
+                <button id="refreshButton">Refresh</button>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Dispatch Number</th>
+                                <th>Sales Order</th>
+                                <th>Warehouse</th>
+                                <th>Products</th>
+                                <th>Dispatched At</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="dispatchTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="tableStatus"></p>
+
+                <div class="actions">
+
+                    <button id="previousButton">Previous</button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">Next</button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
